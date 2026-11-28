@@ -43,66 +43,97 @@
   </div>
 <% end %>
 
+   <% if session[:user_id].present? %>
 
-    <div class="d-md-none bg-dark text-white p-2">
-      <button class="btn btn-sm btn-dark" type="button"
-              data-bs-toggle="offcanvas" data-bs-target="#sidebar">
-        &#9776; Menu
-      </button>
-      <span class="ms-2">Department Student Application</span>
-    </div>
+  <!-- LOGGED-IN LAYOUT -->
 
-    <div class="d-flex">
-      <div class="offcanvas-md offcanvas-start bg-dark text-white flex-shrink-0 min-vh-100"
-           id="sidebar" style="width: 230px">
-        <div class="offcanvas-header">
-          <h5 class="offcanvas-title">Menu</h5>
-          <button type="button" class="btn-close btn-close-white"
-                  data-bs-dismiss="offcanvas" data-bs-target="#sidebar"></button>
-        </div>
-
-<div class="offcanvas-body flex-column p-3">
-
-  <!-- Profile Section -->
-  <div class="text-center mb-4">
-    <%= image_tag "logo2.png", alt: "MyLarper Logo",
-        style: "width: 100px; height: 100px; object-fit: cover; border: 3px solid white;" %>
-
-    <h5 class="text-white mb-1">MyLarper</h5>
-    <small class="text-white-50">Department Student Application</small>
+  <!-- Mobile Menu -->
+  <div class="d-md-none bg-dark text-white p-2">
+    <button class="btn btn-sm btn-dark" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+      &#9776; Menu
+    </button>
+    <span class="ms-2">Department Student Application</span>
   </div>
 
-          <%# nav-pills + flex-column stacks the links vertically. %>
-          <ul class="nav nav-pills flex-column gap-1">
-            <li class="nav-item"><%= sidebar_link "Home", root_path, "home" %></li>
-            <li class="nav-item"><%= sidebar_link "Students", students_path, "students" %></li>
-            <li class="nav-item"><%= sidebar_link "Departments", departments_path, "departments" %></li>
-            <li class="nav-item"><%= sidebar_link "Teachers", teachers_path, "teachers" %></li>
-            <li class="nav-item"><%= sidebar_link "Subjects", subjects_path, "subjects" %></li>
-            <li class="nav-item"><%= sidebar_link "Sections", sections_path, "sections" %></li>
-            <li class="nav-item"><%= sidebar_link "Class Lists", classlists_path, "classlists" %></li>
-            <li class="nav-item"><%= sidebar_link "Laboratories", laboratories_path, "laboratories" %></li>
-          </ul>
-        </div>
+  <div class="d-flex">
+
+    <!-- SIDEBAR -->
+    <div class="offcanvas-md offcanvas-start bg-dark text-white flex-shrink-0 min-vh-100"
+         id="sidebar" style="width: 230px">
+
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Menu</h5>
+        <button type="button" class="btn-close btn-close-white"
+                data-bs-dismiss="offcanvas" data-bs-target="#sidebar"></button>
       </div>
-      <main class="flex-grow-1 p-4" style="min-width: 0">
+
+      <div class="offcanvas-body d-flex flex-column p-3">
+
+        <!-- Profile Section -->
+        <div class="text-center mb-4">
+          <%= image_tag "logo2.png", alt: "MyLarper Logo",
+              style: "width: 100px; height: 100px; object-fit: cover; border: 3px solid white;" %>
+
+          <h5 class="text-white mb-1">MyLarper</h5>
+          <small class="text-white-50">Department Student Application</small>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav nav-pills flex-column gap-1">
+          <li class="nav-item"><%= sidebar_link "Home", root_path, "home" %></li>
+          <li class="nav-item"><%= sidebar_link "Students", students_path, "students" %></li>
+          <li class="nav-item"><%= sidebar_link "Departments", departments_path, "departments" %></li>
+          <li class="nav-item"><%= sidebar_link "Teachers", teachers_path, "teachers" %></li>
+          <li class="nav-item"><%= sidebar_link "Subjects", subjects_path, "subjects" %></li>
+          <li class="nav-item"><%= sidebar_link "Sections", sections_path, "sections" %></li>
+          <li class="nav-item"><%= sidebar_link "Class Lists", classlists_path, "classlists" %></li>
+          <li class="nav-item"><%= sidebar_link "Laboratories", laboratories_path, "laboratories" %></li>
+        </ul>
+
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow-1 p-4" style="min-width: 0">
 
       <% if notice.present? %>
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-      <%= notice %>
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-  <% end %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <%= notice %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% end %>
 
-  <% if alert.present? %>
-    <div class="alert alert-warning alert-dismissible fade show" role="alert">
-      <%= alert %>
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-  <% end %>
+      <% if alert.present? %>
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+          <%= alert %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% end %>
 
-        <%= yield %>
-      </main>
+      <%= yield %>
+
+    </main>
+  </div>
+
+<% else %>
+
+  <!-- LOGGED-OUT LAYOUT -->
+
+  <header class="login-navbar">
+    MyLarper
+  </header>
+
+  <main class="login-layout">
+    <%= yield %>
+  </main>
+
+  <footer class="login-footer">
+    <div>
+      <h5>MyLarper</h5>
+      <p>Department Student Application</p>
+      <small>© 2026 MyLarper. All rights reserved.</small>
     </div>
-  </body>
-</html>
+  </footer>
+
+<% end %>

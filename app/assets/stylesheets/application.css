@@ -155,3 +155,121 @@ select:focus {
   outline: none;
   border-color: #1f3c88;
 }
+
+/* =========================
+   Login Navbar
+   ========================= */
+
+.login-navbar {
+    height: 55px;
+    background-color: #286090;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    border-bottom: 3px solid #e6b422;
+}
+
+
+/* =========================
+   Login Layout
+   ========================= */
+
+.login-layout {
+    min-height: calc(100vh - 145px);
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    background: white;
+}
+
+
+/* =========================
+   Login Container
+   ========================= */
+
+.login-container {
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+}
+
+
+/* =========================
+   University Logo
+   ========================= */
+
+.login-logo {
+    width: 210px;
+    height: 210px;
+    object-fit: contain;
+}
+
+.welcome-text {
+    color: #888;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+
+/* =========================
+   Login Form
+   ========================= */
+
+.login-form {
+    padding: 20px 0;
+    border-top: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.login-form h5 {
+    background: #f1f1f1;
+    border: 1px solid #ced4da;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.login-form .form-control {
+    height: 40px;
+    border-radius: 4px;
+}
+
+.login-form .btn-primary {
+    background-color: #286090;
+    border-color: #286090;
+    padding: 10px;
+}
+
+
+/* =========================
+   Login Footer
+   ========================= */
+
+.login-footer {
+    min-height: 90px;
+    background-color: #205789;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 15px;
+}
+
+.login-footer h5 {
+    font-family: Georgia, serif;
+}
+
+.login-footer p {
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.login-footer small {
+    font-size: 11px;
+}

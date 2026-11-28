@@ -1,28 +1,67 @@
-<h1>Log In</h1>
-
-<% if flash[:alert] %>
-  <div class="alert alert-danger"><%= flash[:alert] %></div>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
 <% end %>
 
-<% if flash[:notice] %>
-  <div class="alert alert-success"><%= flash[:notice] %></div>
-<% end %>
+<div class="login-container">
 
-<%= form_with url: login_path, method: :post do |f| %>
-  <div class="mb-3">
-    <%= f.label :email, class: "form-label" %>
-    <%= f.email_field :email, required: true, autofocus: true, class: "form-control" %>
+  <!-- University Logo -->
+  <div class="text-center mb-4">
+    <%= image_tag "logo2.png", class: "login-logo" %>
+
+    <p class="welcome-text mt-3">
+      Welcome to MyLarper
+    </p>
   </div>
 
- <div class="mb-3">
-    <%= f.label :password, class: "form-label" %>
-    <%= f.password_field :password, id: "password_field", required: true, class: "form-control" %>
-    <div class="form-check mt-2">
-      <input type="checkbox" class="form-check-input" id="show_password"
-             onchange="document.getElementById('password_field').type = this.checked ? 'text' : 'password'">
-      <label class="form-check-label" for="show_password">Show password</label>
-    </div>
+  <!-- Login Form -->
+  <div class="login-form">
+
+    <h5 class="mb-3">Sign In</h5>
+
+    <% if flash[:alert] %>
+      <div class="alert alert-danger">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
+    <% if flash[:notice] %>
+      <div class="alert alert-success">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
+    <%= form_with url: login_path, method: :post do |f| %>
+
+      <div class="mb-3">
+        <%= f.label :email, "Email", class: "form-label" %>
+        <%= f.email_field :email, required: true,
+            autofocus: true, class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :password, "Password", class: "form-label" %>
+
+        <%= f.password_field :password,
+            id: "password_field",
+            required: true,
+            class: "form-control" %>
+
+        <div class="form-check mt-2">
+          <input type="checkbox"
+                 class="form-check-input"
+                 id="show_password"
+                 onchange="document.getElementById('password_field').type = this.checked ? 'text' : 'password'">
+
+          <label class="form-check-label" for="show_password">
+            Show password
+          </label>
+        </div>
+      </div>
+
+      <%= f.submit "Sign In", class: "btn btn-primary w-100" %>
+
+    <% end %>
+
   </div>
 
-  <%= f.submit "Log In", class: "btn btn-primary" %>
-<% end %>
+</div>

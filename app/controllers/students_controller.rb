@@ -4,9 +4,13 @@ class StudentsController < ApplicationController
 
   # GET /students or /students.json
   def index
-    @q = Student.ransack(params[:q])
-    @pagy, @students = pagy(:offset, @q.result.order(:name), limit: 10)
-  end
+  @q = Student.ransack(params[:q])
+  @pagy, @students = pagy(
+    :offset,
+    @q.result.includes(:department).order(:name),
+    limit: 10
+  )
+end
 
   # GET /students/1 or /students/1.json
   def show
